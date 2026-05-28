@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotify Music Games 🎵</title>
+<link rel="stylesheet" href="style/estail.css">
+
+<!-- TODOS LOS AUDIOS -->
+<audio id="correcto" src="https://assets.mixkit.co/sfx/preview/mixkit-correct-answer-tone-2870.mp3"></audio>
+<audio id="incorrecto" src="https://assets.mixkit.co/sfx/preview/mixkit-wrong-answer-fail-notification-946.mp3"></audio>
+
+<!-- Notas musicales -->
+<audio id="c4" src="https://piano-mp3.s3.amazonaws.com/c4.mp3"></audio>
+<audio id="d4" src="https://piano-mp3.s3.amazonaws.com/d4.mp3"></audio>
+<audio id="e4" src="https://piano-mp3.s3.amazonaws.com/e4.mp3"></audio>
+<audio id="f4" src="https://piano-mp3.s3.amazonaws.com/f4.mp3"></audio>
+<audio id="g4" src="https://piano-mp3.s3.amazonaws.com/g4.mp3"></audio>
+<audio id="a4" src="https://piano-mp3.s3.amazonaws.com/a4.mp3"></audio>
+<audio id="b4" src="https://piano-mp3.s3.amazonaws.com/b4.mp3"></audio>
+
+<!-- Sonidos de ritmo -->
+<audio id="drum" src="https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3"></audio>
+<audio id="clap" src="https://www.soundjay.com/misc/sounds/hand-clap-02.mp3"></audio>
+<audio id="guitar" src="https://www.soundjay.com/strings/sounds/acoustic-guitar-2-18673.mp3"></audio>
+<audio id="piano" src="https://piano-mp3.s3.amazonaws.com/c4.mp3"></audio>
+
+<!-- Sonido de victoria -->
+<audio id="victory" src="https://assets.mixkit.co/sfx/preview/mixkit-winning-chimes-2015.mp3"></audio>
+
+<script src="https://unpkg.com/vexflow@4.1.0/build/cjs/vexflow.js"></script>
+</head>
+<body>
+
+<div class="spotify-header">
+  <div class="logo">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="#1DB954">
+      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
+    </svg>
+    <span class="logo-text">Music Games</span>
+  </div>
+</div>
+
+<div class="game-container">
+  <!-- Selector de juegos -->
+  <div class="game-selector">
+    <button class="game-tab active" data-game="piano"> Piano Notes</button>
+    <button class="game-tab" data-game="quiz"> Audio Quiz</button>
+    <button class="game-tab" data-game="rhythm"> Rhythm Match</button>
+  </div>
+
+  <!-- JUEGO 1: PIANO NOTES -->
+  <div id="game-piano" class="game-panel active">
+    <div class="game-header">
+      <h2>🎹 Adivina la Nota</h2>
+      <div class="stats">
+        <div class="stat-card"> Puntos: <span id="score1">0</span></div>
+        <div class="stat-card">⏱ Tiempo: <span id="time1">30</span>s</div>
+        <div class="stat-card"> Racha: <span id="streak1">0</span></div>
+      </div>
+    </div>
+    <div id="staff1"></div>
+    <div id="buttons1" class="note-buttons"></div>
+    <button class="reset-btn" onclick="reiniciarJuego1()"> Nueva Partida</button>
+    <div id="gameOver1" class="game-over" style="display: none;">
+      <h3>🎮 Tiempo Terminado</h3>
+      <p>Puntaje Final: <span id="finalScore1"></span></p>
+      <button onclick="reiniciarJuego1()">Jugar otra vez</button>
+    </div>
+  </div>
+
+  <!-- JUEGO 2: AUDIO QUIZ -->
+  <div id="game-quiz" class="game-panel">
+    <div class="game-header">
+      <h2>🎧 ¿Qué Nota Escuchas?</h2>
+      <div class="stats">
+        <div class="stat-card"> Puntos: <span id="score2">0</span></div>
+        <div class="stat-card"> Aciertos: <span id="correct2">0</span>/<span id="total2">0</span></div>
+      </div>
+    </div>
+    <div class="quiz-area">
+      <button class="play-note-btn" id="playNoteBtn"> Reproducir Nota</button>
+      <div id="quizButtons" class="note-buttons"></div>
+      <div class="feedback" id="quizFeedback"></div>
+    </div>
+    <button class="reset-btn" onclick="reiniciarJuego2()"> Nueva Ronda</button>
+  </div>
+
+  <!-- JUEGO 3: RHYTHM MATCH -->
+  <div id="game-rhythm" class="game-panel">
+    <div class="game-header">
+      <h2> Ritmo Perfecto</h2>
+      <div class="stats">
+        <div class="stat-card"> Puntos: <span id="score3">0</span></div>
+        <div class="stat-card"> Precisión: <span id="accuracy3">100</span>%</div>
+        <div class="stat-card"> Nivel: <span id="level3">1</span></div>
+      </div>
+    </div>
+    <div class="rhythm-area">
+      <div class="rhythm-pattern" id="rhythmPattern"> Presiona "Nuevo Ritmo" para empezar 🎵</div>
+      <div class="rhythm-buttons" id="rhythmButtons"></div>
+      <div class="feedback" id="rhythmFeedback"></div>
+    </div>
+    <button class="reset-btn" onclick="reiniciarJuego3()"> Nuevo Ritmo</button>
+  </div>
+</div>
+
+<script src="script/escript.js"></script>
+</body>
+</html>

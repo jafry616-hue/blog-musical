@@ -1,0 +1,554 @@
+/* =========================================
+   RESET
+========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: #000;
+    color: #fff;
+    overflow: hidden;
+}
+
+/* =========================================
+   APP LAYOUT
+========================================= */
+.spotify-app {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+    background: #000;
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+.sidebar {
+    width: 380px;
+    min-width: 380px;
+    background: #121212;
+    border-radius: 12px;
+    margin: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* =========================================
+   LOGO
+========================================= */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.logo i {
+    font-size: 42px;
+    color: #1DB954;
+}
+
+.logo h2 {
+    font-size: 24px;
+    font-weight: 800;
+}
+
+/* =========================================
+   SEARCH
+========================================= */
+.search-container {
+    width: 100%;
+    height: 48px;
+    background: #242424;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    padding: 0 18px;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.search-container i {
+    color: #b3b3b3;
+    font-size: 15px;
+}
+
+.search-container input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: white;
+    font-size: 15px;
+}
+
+.search-container input::placeholder {
+    color: #b3b3b3;
+}
+
+/* =========================================
+   GENRES
+========================================= */
+.genre-wrapper {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.genre-wrapper::-webkit-scrollbar {
+    height: 4px;
+}
+
+.genre-wrapper::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 10px;
+}
+
+.pill {
+    border: none;
+    background: #242424;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: .3s;
+    white-space: nowrap;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.pill:hover {
+    background: #333;
+}
+
+.pill.active {
+    background: #1DB954;
+    color: black;
+}
+
+/* =========================================
+   ARTIST LIST
+========================================= */
+.artist-list-container {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.artist-list-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.artist-list-container::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 10px;
+}
+
+/* =========================================
+   ARTIST CARD
+========================================= */
+.spotify-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px;
+    border-radius: 10px;
+    transition: .3s;
+    cursor: pointer;
+    margin-bottom: 8px;
+}
+
+.spotify-card:hover {
+    background: #1e1e1e;
+}
+
+.spotify-card-img {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.spotify-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.spotify-card-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.spotify-card-info h4 {
+    font-size: 16px;
+    margin-bottom: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.spotify-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #b3b3b3;
+    font-size: 13px;
+}
+
+/* =========================================
+   MAIN VIEW
+========================================= */
+.main-view {
+    flex: 1;
+    background: linear-gradient(to bottom, #222, #121212);
+    margin: 8px 8px 8px 0;
+    border-radius: 12px;
+    overflow-y: auto;
+    position: relative;
+}
+
+.main-view::-webkit-scrollbar {
+    width: 8px;
+}
+
+.main-view::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 10px;
+}
+
+/* =========================================
+   WELCOME SCREEN
+========================================= */
+.welcome-screen {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.welcome-content {
+    text-align: center;
+    animation: fadeInUp 1s ease;
+}
+
+.welcome-content i {
+    font-size: 100px;
+    color: #1DB954;
+    margin-bottom: 20px;
+}
+
+.welcome-content h1 {
+    font-size: 60px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.welcome-content p {
+    color: #b3b3b3;
+    font-size: 18px;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   HERO BANNER
+========================================= */
+.hero-banner {
+    width: 100%;
+    height: 340px;
+    position: relative;
+    overflow: hidden;
+}
+
+.banner-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(18, 18, 18, 1), rgba(18, 18, 18, .2));
+}
+
+.hero-content {
+    position: absolute;
+    bottom: 40px;
+    left: 40px;
+    z-index: 10;
+}
+
+.verified {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.verified i {
+    color: #3d91f4;
+    font-size: 20px;
+}
+
+.verified span {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.hero-content h1 {
+    font-size: 72px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.hero-stats {
+    color: #d9d9d9;
+    font-size: 15px;
+}
+
+/* =========================================
+   ARTIST CONTENT
+========================================= */
+.artist-main-content {
+    padding: 30px 40px;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.artist-top-section {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.artist-profile {
+    width: 220px;
+    height: 220px;
+    border-radius: 12px;
+    object-fit: cover;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+}
+
+.artist-data {
+    flex: 1;
+}
+
+.play-btn {
+    width: 70px;
+    height: 70px;
+    border: none;
+    border-radius: 50%;
+    background: #1DB954;
+    color: black;
+    font-size: 24px;
+    cursor: pointer;
+    margin-bottom: 25px;
+    transition: .3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.play-btn:hover {
+    transform: scale(1.1);
+    background: #1ed760;
+}
+
+.artist-extra {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.artist-extra p {
+    color: #d9d9d9;
+    font-size: 17px;
+}
+
+.artist-extra strong {
+    color: white;
+}
+
+/* =========================================
+   ABOUT SECTION
+========================================= */
+.about-section {
+    margin-bottom: 45px;
+}
+
+.about-section h2 {
+    font-size: 30px;
+    margin-bottom: 18px;
+    font-weight: 700;
+}
+
+.about-section p {
+    color: #b3b3b3;
+    line-height: 1.8;
+    max-width: 900px;
+}
+
+/* =========================================
+   POPULAR TRACKS
+========================================= */
+.popular-section h2 {
+    font-size: 30px;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+.track-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 14px 18px;
+    border-radius: 10px;
+    transition: .3s;
+    cursor: pointer;
+}
+
+.track-item:hover {
+    background: #1f1f1f;
+}
+
+.track-number {
+    color: #b3b3b3;
+    font-size: 18px;
+    width: 30px;
+    text-align: center;
+}
+
+.track-info {
+    flex: 1;
+}
+
+.track-info h4 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.track-info p {
+    color: #b3b3b3;
+    font-size: 14px;
+}
+
+.track-plays {
+    color: #b3b3b3;
+    font-size: 14px;
+}
+
+/* =========================================
+   NO RESULTS
+========================================= */
+.no-results {
+    text-align: center;
+    padding: 40px 20px;
+    color: #b3b3b3;
+}
+
+.no-results i {
+    font-size: 40px;
+    margin-bottom: 15px;
+    color: #555;
+}
+
+.no-results p {
+    font-size: 16px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+@media (max-width: 1000px) {
+    .sidebar {
+        width: 320px;
+        min-width: 320px;
+    }
+    
+    .hero-content h1 {
+        font-size: 48px;
+    }
+    
+    .artist-profile {
+        width: 180px;
+        height: 180px;
+    }
+}
+
+@media (max-width: 800px) {
+    body {
+        overflow: auto;
+    }
+    
+    .spotify-app {
+        flex-direction: column;
+        height: auto;
+    }
+    
+    .sidebar {
+        width: 100%;
+        min-width: auto;
+        margin: 0;
+        border-radius: 0;
+        max-height: 500px;
+    }
+    
+    .main-view {
+        margin: 0;
+        border-radius: 0;
+        min-height: 100vh;
+    }
+    
+    .artist-top-section {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .hero-content h1 {
+        font-size: 38px;
+    }
+    
+    .artist-main-content {
+        padding: 20px;
+    }
+    
+    .hero-banner {
+        height: 250px;
+    }
+    
+    .welcome-content h1 {
+        font-size: 40px;
+    }
+    
+    .genre-wrapper {
+        flex-wrap: nowrap;
+    }
+}
